@@ -6,6 +6,8 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'LASER_ARENA_AR_Android.zip'
 
 permissions:
   contents: write
@@ -13,8 +15,9 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
+      - name: Descargar repositorio
         uses: actions/checkout@v4
 
       - name: Comprobar ZIP
@@ -26,7 +29,11 @@ jobs:
         run: |
           unzip -o LASER_ARENA_AR_Android.zip -d .
 
-      - name: Guardar archivos
+      - name: Proteger workflows existentes
+        run: |
+          git restore -- .github/workflows
+
+      - name: Guardar archivos Android
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
